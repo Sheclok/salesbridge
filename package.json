@@ -1,0 +1,12 @@
+{
+  "name": "salesbridge-coming-soon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SalesBridge coming soon page, hosted on Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler pages dev public --port 4502",
+    "deploy": "wrangler pages deploy public --project-name salesbridge --branch main"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "wrangler": "4.169.1" }
+}
