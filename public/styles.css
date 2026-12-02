@@ -87,7 +87,10 @@ a:hover{color:var(--teal-dark)}
 .section-head{display:flex;flex-direction:column;gap:10px;max-width:640px}
 .cards{display:flex;flex-wrap:wrap;gap:24px;margin:0;padding:0;list-style:none}
 .card{flex:1 1 300px;min-width:0;padding:26px;background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;gap:12px}
-.card .num{font-weight:600;color:var(--teal)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.card .num{font-weight:600;font-size:14px;color:#6B7789}
+.icon{width:52px;height:52px;border-radius:14px;background:var(--tint);color:var(--teal);display:inline-grid;place-items:center}
+.icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card h3{font-size:19px;line-height:1.25}
 .card p{color:var(--text)}
 .steps{display:flex;flex-wrap:wrap;gap:40px;margin:0;padding:0;list-style:none}
@@ -165,4 +168,52 @@ a:hover{color:var(--teal-dark)}
 @keyframes arch-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .hero-card,.mark-hero-svg .bar,.mark-hero-svg .arch{animation:none}
+}
+
+/* Service icon animations */
+.icon svg *{transform-box:fill-box}
+.i1 svg path:nth-child(2),.i1 svg path:nth-child(3){animation:ic-enter 2.6s ease-in-out infinite}
+.i2 svg path:nth-child(2){stroke-dasharray:30;animation:ic-draw 3.2s ease-in-out infinite}
+.i2 svg path:nth-child(3){animation:ic-arrowhead 3.2s ease-in-out infinite}
+.i3 svg path:nth-child(2){animation:ic-lid 2.6s ease-in-out infinite}
+.i4 svg circle:nth-child(1){animation:ic-left 3s ease-in-out infinite}
+.i4 svg circle:nth-child(2){animation:ic-right 3s ease-in-out infinite}
+.i5 svg{animation:ic-launch 2.4s ease-in-out infinite}
+.i6 svg path:nth-child(4){animation:ic-blink 2.4s ease-in-out infinite}
+.i6 svg path:nth-child(5){animation:ic-blink 2.4s ease-in-out 1.2s infinite}
+.cards .card:nth-child(2) .icon *{animation-delay:.3s}
+.cards .card:nth-child(3) .icon *{animation-delay:.6s}
+@keyframes ic-enter{0%,100%{transform:translateX(-3px);opacity:.35}50%{transform:translateX(0);opacity:1}}
+@keyframes ic-draw{0%{stroke-dashoffset:30}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:30}}
+@keyframes ic-arrowhead{0%,40%{opacity:0}55%,85%{opacity:1}100%{opacity:0}}
+@keyframes ic-lid{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes ic-left{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(1.5px)}}
+@keyframes ic-right{0%,100%{transform:translateX(1.5px)}50%{transform:translateX(-1.5px)}}
+@keyframes ic-launch{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-1.5px)}}
+@keyframes ic-blink{0%,100%{opacity:.25}40%,70%{opacity:1}}
+
+/* How-we-work large icons */
+.icon-lg{width:76px;height:76px;border-radius:20px}
+.icon-lg svg{width:42px;height:42px;stroke-width:1.6}
+.step .icon{align-self:flex-start;margin-bottom:6px}
+.s1 svg .lens{animation:st-scan 3.4s ease-in-out infinite}
+.s2 svg .link{stroke-dasharray:12;animation:st-link 3.2s ease-in-out infinite}
+.s2 svg .l2{animation-delay:.25s}
+.s2 svg .node{transform-origin:50% 50%;animation:st-node 3.2s ease-in-out infinite}
+.s2 svg .n2{animation-delay:.3s}
+.s2 svg .n3{animation-delay:.55s}
+.s3 svg .stem{transform-origin:50% 100%;animation:st-stem 4s ease-in-out infinite}
+.s3 svg .leaf-r{transform-origin:0% 100%;animation:st-leaf 4s ease-in-out infinite}
+.s3 svg .leaf-l{transform-origin:100% 100%;animation:st-leaf 4s ease-in-out .15s infinite}
+.steps .step:nth-child(2) .icon *{animation-delay:.4s}
+.steps .step:nth-child(3) .icon *{animation-delay:.8s}
+.steps .step:nth-child(2) .icon .l2,.steps .step:nth-child(2) .icon .n2{animation-delay:.65s}
+.steps .step:nth-child(2) .icon .n3{animation-delay:.95s}
+@keyframes st-scan{0%,100%{transform:translate(0,0)}25%{transform:translate(2.5px,-2px)}50%{transform:translate(-2px,2px)}75%{transform:translate(2px,1.5px)}}
+@keyframes st-link{0%{stroke-dashoffset:12}35%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:12}}
+@keyframes st-node{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
+@keyframes st-stem{0%{transform:scaleY(0)}30%,85%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
+@keyframes st-leaf{0%,28%{transform:scale(0);opacity:0}48%,85%{transform:scale(1);opacity:1}96%,100%{transform:scale(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .icon svg,.icon svg *{animation:none}
 }
